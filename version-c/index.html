@@ -669,6 +669,13 @@ class Component extends DCLogic {
         if (utms.source) payload.utmSource = utms.source;
         if (utms.medium) payload.utmMedium = utms.medium;
         if (utms.campaign) payload.utmCampaign = utms.campaign;
+        // El resto del formulario (contrato en score-app: api/docs/contrato-precalificacion.md).
+        payload.country = tr(f.country).slice(0, 100);
+        payload.projectName = tr(f.project).slice(0, 200);
+        var roleVal = tr(f.role), linksVal = tr(f.links);
+        if (roleVal) payload.projectRole = roleVal.slice(0, 120);
+        if (linksVal) payload.links = linksVal.slice(0, 1000);
+        payload.marketingConsent = !!f.mkt;
         var _ctrl = new AbortController();
         var _tid = setTimeout(function () { _ctrl.abort(); }, 90000);
         self.setState({ loading: true, err: {}, netErr: false, err429: false });

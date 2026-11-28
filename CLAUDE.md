@@ -93,6 +93,11 @@ Sin auth ni cookies.
 | `utmSource` | no | máx. 200 |
 | `utmMedium` | no | máx. 200 |
 | `utmCampaign` | no | máx. 200 |
+| `country` | no (el formulario lo exige) | máx. 100 |
+| `projectName` | no (el formulario lo exige) | máx. 200 |
+| `projectRole` | no | máx. 120 (campo "Tu rol") |
+| `links` | no | máx. 1000 |
+| `marketingConsent` | no | booleano: casilla de novedades |
 
 Opcionales vacíos se **omiten**. Cualquier campo fuera de esta tabla → 400.
 
@@ -132,4 +137,3 @@ Commits en español, modo instrucción: "Corrige…", "Agrega…". PRs con 2–3
 - **Número de WhatsApp** (`WA_NUMBER` en `version-c/index.html`): dejarlo vacío hasta que José pase el número.
 - **Aviso de privacidad**: enlace desde la casilla "Acepto la Política de Privacidad" (marcado POR DEFINIR); cliente entrega el texto. El consentimiento para recibir novedades va en su propia casilla, opcional.
 - **API de producción**: al hacer el release, cambiar `SCORE_API_URL` en Render prod y actualizar `connect-src` en la CSP de `render.yaml`.
-- **Campos del formulario no enviados a la API**: `country`, `project`, `role` y `links` se piden en el form visual pero la API los rechaza. José decide si ajustar la API o eliminar esos campos del form.
