@@ -89,7 +89,7 @@ Sin auth ni cookies.
 | `name` | sí | 2–120 caracteres |
 | `email` | sí | email válido, máx. 254 |
 | `phone` | no | 7–20: dígitos, espacios, `-`, `(`, `)` y `+` inicial |
-| `family` | sí | `PROJECT`, `B2B`, `PROFESSIONAL` o `CATALOG` |
+| `family` | sí | `PROJECT`, `B2B`, `CATALOG` o `EVENT` |
 | `utmSource` | no | máx. 200 |
 | `utmMedium` | no | máx. 200 |
 | `utmCampaign` | no | máx. 200 |
@@ -100,7 +100,7 @@ Mapeo de pestañas del formulario:
 - Artista o proyecto → `PROJECT`
 - Empresa → `B2B`
 - Catálogo → `CATALOG`
-- Evento → `PROFESSIONAL`
+- Evento → `EVENT`
 
 ---
 
@@ -130,6 +130,6 @@ Commits en español, modo instrucción: "Corrige…", "Agrega…". PRs con 2–3
 ## Pendientes para José
 
 - **Número de WhatsApp** (`WA_NUMBER` en `version-c/index.html`): dejarlo vacío hasta que José pase el número.
-- **Aviso de privacidad**: enlace desde el formulario; cliente entrega el texto.
+- **Aviso de privacidad**: enlace desde la casilla "Acepto la Política de Privacidad" (marcado POR DEFINIR); cliente entrega el texto. El consentimiento para recibir novedades va en su propia casilla, opcional.
 - **API de producción**: al hacer el release, cambiar `SCORE_API_URL` en Render prod y actualizar `connect-src` en la CSP de `render.yaml`.
 - **Campos del formulario no enviados a la API**: `country`, `project`, `role` y `links` se piden en el form visual pero la API los rechaza. José decide si ajustar la API o eliminar esos campos del form.
